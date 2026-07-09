@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cupod Academy — Become Fluent in English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff;
+      color: #000;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; }
+
+    /* ── TOKENS ──────────────────────────────────────────── */
+    :root {
+      --green:       #26cc7a;
+      --green-dark:  #1fb368;
+      --green-mid:   #35a36d;
+      --green-bg:    #e8faf2;
+      --black:       #000;
+      --gray:        #545454;
+      --border:      #dedede;
+      --max-w:       1080px;
+    }
+
+    /* ── LAYOUT HELPERS ──────────────────────────────────── */
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+    section { padding: 80px 32px; }
+
+    /* ── LABEL ───────────────────────────────────────────── */
+    .label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────────────── */
+    @keyframes heroIn  { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+    @keyframes fadeUp  { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+
+    .au  { opacity:0; }
+    .ai  { opacity:0; }
+    .au.on { animation: fadeUp 0.6s cubic-bezier(.22,.68,0,1.15) forwards; }
+    .ai.on { animation: fadeIn 0.7s ease forwards; }
+
+    .d1 { animation-delay:.08s; }
+    .d2 { animation-delay:.18s; }
+    .d3 { animation-delay:.3s;  }
+    .d4 { animation-delay:.42s; }
+    .d5 { animation-delay:.55s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .au, .ai { opacity:1 !important; animation:none !important; }
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky; top:0; z-index:100;
+      background:#fff;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .nav-row {
+      max-width: var(--max-w); margin:0 auto; padding:0 32px;
+      height: 62px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap:10px;
+      color: var(--black); font-size:15px; font-weight:700;
+    }
+    .nav-brand img {
+      width:34px; height:34px; border-radius:8px; object-fit:cover; flex-shrink:0;
+    }
+    .nav-links { display:flex; align-items:center; gap:32px; list-style:none; }
+    .nav-links a {
+      font-size:14px; font-weight:400; color:var(--black);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color:var(--green); }
+
+    /* hamburger */
+    .ham { display:none; background:none; border:none; cursor:pointer; padding:6px; flex-direction:column; gap:5px; }
+    .ham span { display:block; width:22px; height:2px; background:var(--black); border-radius:2px; transition:.25s; }
+    .ham.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .ham.open span:nth-child(2) { opacity:0; }
+    .ham.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    #hero {
+      padding: 80px 32px 72px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size:12.5px; font-weight:600; letter-spacing:.4px;
+      padding: 6px 20px; border-radius:100px;
+      margin-bottom:28px;
+      animation: heroIn .5s ease forwards;
+    }
+    .hero-h1 {
+      font-size: clamp(34px, 5.2vw, 58px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--black);
+      text-wrap: balance;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      animation: heroIn .6s .08s ease both;
+    }
+    .hero-h1 .green { color: var(--green); }
+    .hero-sub {
+      font-size:15px; color:var(--gray); line-height:1.75;
+      max-width:500px; margin:0 auto 52px;
+      animation: heroIn .6s .18s ease both;
+    }
+    .hero-stats {
+      display: flex; gap:16px; justify-content:center; flex-wrap:wrap;
+      max-width:800px; margin:0 auto;
+      animation: heroIn .6s .3s ease both;
+    }
+    .stat-card {
+      display:flex; align-items:center; gap:14px;
+      flex:1; min-width:210px; max-width:260px;
+      border:1.5px solid var(--border); border-radius:14px;
+      padding:16px 20px 16px 14px;
+      background:#fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+      transition: transform .2s, box-shadow .2s;
+      text-align:left;
+    }
+    .stat-card:hover { transform:translateY(-3px); box-shadow:0 6px 22px rgba(0,0,0,.09); }
+    .stat-num {
+      background:var(--green); color:#fff;
+      font-size:20px; font-weight:800;
+      border-radius:10px;
+      min-width:60px; height:60px;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+    }
+    .stat-desc { font-size:11.5px; color:var(--black); line-height:1.55; }
+
+    /* ── ABOUT ───────────────────────────────────────────── */
+    #about { text-align:center; }
+    #about h2 {
+      font-size:clamp(28px,4.2vw,46px); font-weight:800;
+      line-height:1.12; margin-bottom:12px;
+      text-wrap: balance;
+    }
+    .about-sub {
+      font-size:14px; color:var(--gray); line-height:1.75;
+      max-width:480px; margin:0 auto 44px;
+    }
+    .features-box {
+      max-width:660px; margin:0 auto;
+      border:1.5px solid var(--border); border-radius:16px;
+      padding:36px 44px;
+      text-align:left;
+    }
+    .feat {
+      display:flex; align-items:flex-start; gap:14px;
+      padding:13px 0;
+      border-bottom:1px solid #f2f2f2;
+    }
+    .feat:last-child { border-bottom:none; padding-bottom:0; }
+    .feat:first-child { padding-top:0; }
+    .chk { color:var(--green); font-size:17px; font-weight:700; flex-shrink:0; margin-top:1px; }
+    .feat span { font-size:15px; font-weight:500; color:var(--black); line-height:1.45; }
+
+    /* ── SUCCESS STORIES ─────────────────────────────────── */
+    #results { text-align:center; }
+    .results-eyebrow {
+      font-size:clamp(15px,1.8vw,20px); font-weight:700;
+      color:var(--black); margin-bottom:8px;
+    }
+    .results-h2 {
+      font-size:clamp(36px,5.5vw,58px); font-weight:800;
+      line-height:1.08; text-wrap:balance;
+    }
+    .results-sub {
+      font-size:13px; color:var(--gray); line-height:1.7;
+      max-width:400px; margin:14px auto 44px;
+    }
+    .photos-row {
+      display:flex; gap:10px; justify-content:center; align-items:flex-end;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none; padding-bottom:2px;
+    }
+    .photos-row::-webkit-scrollbar { display:none; }
+    .photo {
+      flex:0 0 auto; width:188px;
+      border-radius:14px; overflow:hidden;
+      transition: transform .3s;
+    }
+    .photo:hover { transform:scale(1.04) translateY(-4px); }
+    .photo img {
+      width:100%; height:264px;
+      object-fit:cover; object-position:top center;
+      display:block;
+    }
+
+    /* ── IS THIS FOR YOU ─────────────────────────────────── */
+    #for-you { background:#fff; }
+    #for-you .inner { max-width:var(--max-w); margin:0 auto; }
+    .for-you-title {
+      font-size:clamp(22px,3.2vw,32px); font-weight:800;
+      color:var(--green); margin-bottom:14px;
+      text-wrap:balance;
+    }
+    .for-you-intro {
+      font-size:16px; font-weight:700; color:var(--black);
+      line-height:1.55; max-width:620px; margin-bottom:40px;
+    }
+    .if-box {
+      border:1.5px solid var(--border); border-radius:16px;
+      padding:36px 44px; max-width:660px;
+      margin-bottom:28px;
+    }
+    .if-label {
+      font-size:26px; font-weight:800; font-style:italic;
+      color:var(--green-mid); margin-bottom:20px;
+    }
+    .if-list { list-style:none; display:flex; flex-direction:column; gap:15px; }
+    .if-list li { font-size:15.5px; font-weight:700; color:var(--green); line-height:1.4; }
+    .fix-stmt {
+      font-size:16px; font-weight:700; color:var(--black);
+      max-width:620px;
+    }
+
+    /* ── HOW IT WORKS ────────────────────────────────────── */
+    #how-it-works { text-align:center; }
+    #how-it-works h2 {
+      font-size:clamp(28px,4.2vw,46px); font-weight:800;
+      line-height:1.12; text-wrap:balance; margin-bottom:12px;
+    }
+    .how-sub {
+      font-size:14px; color:var(--gray); line-height:1.75;
+      max-width:480px; margin:0 auto 56px;
+    }
+    .roadmap {
+      display:flex; justify-content:center; align-items:flex-start;
+      max-width:860px; margin:0 auto 56px;
+      position:relative;
+    }
+    .roadmap::before {
+      content:'';
+      position:absolute; top:23px; left:calc(12.5% + 24px); right:calc(12.5% + 24px);
+      border-top:2px dashed #d0d0d0;
+      z-index:0;
+    }
+    .step { flex:1; display:flex; flex-direction:column; align-items:center; padding:0 6px; position:relative; z-index:1; }
+    .step-circle {
+      width:48px; height:48px; border-radius:50%;
+      border:2px solid #ccc; background:#fff;
+      display:flex; align-items:center; justify-content:center;
+      font-size:15px; font-weight:700; color:var(--gray);
+      margin-bottom:18px;
+      transition: all .3s;
+    }
+    .step-circle.active { background:var(--green); border-color:var(--green); color:#fff; }
+    .step-name { font-size:13.5px; font-weight:700; margin-bottom:8px; }
+    .step-desc { font-size:11px; color:var(--gray); line-height:1.6; }
+
+    /* INSIDE BOX */
+    .inside-box {
+      background:var(--green-bg); border-radius:20px;
+      padding:44px 52px;
+      max-width:860px; margin:0 auto;
+      text-align:left;
+    }
+    .inside-title { font-size:18px; font-weight:700; margin-bottom:28px; }
+    .inside-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:24px 48px;
+    }
+    .inside-item-head {
+      display:flex; align-items:center; gap:8px;
+      font-size:14px; font-weight:700; color:var(--black);
+      margin-bottom:5px;
+    }
+    .inside-item-head::before { content:'✓'; color:var(--green); font-weight:800; }
+    .inside-item p { font-size:12px; color:var(--gray); line-height:1.65; padding-left:20px; }
+
+    /* ── OUR STORY ───────────────────────────────────────── */
+    #story { background:#fff; }
+    #story .inner { max-width:var(--max-w); margin:0 auto; }
+    #story h2 {
+      font-size:clamp(28px,4.2vw,46px); font-weight:800;
+      line-height:1.12; text-wrap:balance;
+      margin-bottom:40px;
+    }
+    .story-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;
+    }
+    .story-shots { display:flex; flex-direction:column; gap:14px; }
+    .story-shots img { width:100%; border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,.12); }
+    .story-body p { font-size:13.5px; color:var(--gray); line-height:1.85; margin-bottom:16px; }
+    .story-body p:last-child { font-weight:700; color:var(--gray); margin-bottom:0; }
+
+    /* ── PRICING ─────────────────────────────────────────── */
+    #pricing { text-align:center; }
+    #pricing h2 {
+      font-size:clamp(28px,4.2vw,46px); font-weight:800;
+      line-height:1.12; text-wrap:balance; margin-bottom:12px;
+    }
+    .pricing-sub {
+      font-size:14px; color:var(--gray); line-height:1.75;
+      max-width:480px; margin:0 auto 52px;
+    }
+    .pricing-cards {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:24px; max-width:720px; margin:0 auto;
+    }
+    .pcard {
+      border:1.5px solid var(--border); border-radius:18px;
+      padding:32px 28px; text-align:left; background:#fff;
+      transition: border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .pcard:hover {
+      border-color:var(--green);
+      box-shadow:0 8px 36px rgba(38,204,122,.14);
+      transform:translateY(-4px);
+    }
+    .plan-name { font-size:20px; font-weight:800; margin-bottom:4px; }
+    .plan-days { font-size:13px; color:var(--gray); margin-bottom:22px; }
+    .plan-price { font-size:28px; font-weight:800; display:inline; }
+    .plan-orig  { font-size:14px; color:#b0b0b0; text-decoration:line-through; margin-left:8px; font-variant-numeric:tabular-nums; }
+    .plan-once  { font-size:12.5px; color:var(--gray); margin-top:3px; margin-bottom:24px; }
+    .pdivider   { border:none; border-top:1px solid #ebebeb; margin:0 0 22px; }
+    .pfeats     { list-style:none; display:flex; flex-direction:column; gap:11px; margin-bottom:28px; }
+    .pfeats li  { font-size:12.5px; color:var(--gray); display:flex; gap:9px; align-items:flex-start; line-height:1.45; }
+    .pfeats li::before { content:'✓'; color:var(--green); font-weight:700; flex-shrink:0; }
+    .btn {
+      display:block; width:100%; padding:13px;
+      font-size:13.5px; font-weight:700; border:none;
+      border-radius:10px; cursor:pointer; text-align:center;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn:hover { opacity:.88; transform:translateY(-1px); }
+    .btn-dark  { background:var(--black); color:#fff; }
+    .btn-green { background:var(--green);  color:#fff; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer { background:#fafafa; border-top:1px solid #eee; padding:36px 32px; text-align:center; }
+    footer p { font-size:12.5px; color:#aaa; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width:900px) {
+      .story-grid   { grid-template-columns:1fr; }
+      .pricing-cards { grid-template-columns:1fr; max-width:420px; }
+      .inside-grid  { grid-template-columns:1fr; }
+      .roadmap      { flex-wrap:wrap; gap:28px; }
+      .roadmap::before { display:none; }
+      .features-box, .if-box, .inside-box { padding:28px 24px; }
+    }
+    @media (max-width:680px) {
+      section { padding:60px 20px; }
+      .wrap   { padding:0 20px; }
+      .hero-stats { flex-direction:column; align-items:stretch; }
+      .stat-card  { max-width:100%; }
+      .photo      { width:140px; }
+      .photo img  { height:200px; }
+      .ham { display:flex; }
+      .nav-links {
+        display:none; position:absolute; top:62px; left:0; right:0;
+        background:#fff; border-bottom:1px solid #eee;
+        flex-direction:column; padding:20px 24px; gap:20px; z-index:99;
+      }
+      .nav-links.open { display:flex; }
+      nav { position:relative; }
+    }
+    @media (max-width:480px) {
+      .photo { width:120px; }
+      .photo img { height:170px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-row">
+    <a href="#hero" class="nav-brand">
+      <img src="assets/images/logo.jpeg" alt="Cupod logo" />
+      Cupod Academy
+    </a>
+    <button class="ham" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-badge">Become Fluent in English</div>
+  <h1 class="hero-h1">
+    You Already Know English.<br />
+    It's Time to <span class="green">Start Speaking It.</span>
+  </h1>
+  <p class="hero-sub">
+    Cupod is a live online program. You meet on Zoom two times a week with other students, practicing English in real conversations. Built for professionals, graduates, and career builders.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">400+</div>
+      <div class="stat-desc">More than 400 Students Completed the Program &amp; Became Fluent.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">90</div>
+      <div class="stat-desc">Our program is designed to get you fluent in 90 Days only!</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">42</div>
+      <div class="stat-desc">42 Hours of Real speaking practice with immediate feedback</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────── -->
+<section id="about">
+  <div class="wrap">
+    <p class="label au">So What is Cupod?</p>
+    <h2 class="au d1">A real program. Real practice</h2>
+    <p class="about-sub au d2">A training program you show up to, like a gym for your communication skills. You put in the work and the results follow.</p>
+    <div class="features-box au d2">
+      <div class="feat"><span class="chk">✓</span><span>Live group sessions on Zoom, multiple times a week</span></div>
+      <div class="feat"><span class="chk">✓</span><span>Creative Thinking system designed for speaking, not memorization</span></div>
+      <div class="feat"><span class="chk">✓</span><span>Monthly native-speaker sessions</span></div>
+      <div class="feat"><span class="chk">✓</span><span>Community WhatsApp access between sessions</span></div>
+      <div class="feat"><span class="chk">✓</span><span>Speech development coaching from Mo</span></div>
+      <div class="feat"><span class="chk">✓</span><span>Real-scenario practice (interviews, meetings, presentations)</span></div>
+      <div class="feat"><span class="chk">✓</span><span>Priority support and feedback</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUCCESS STORIES ───────────────────────────────────── -->
+<section id="results">
+  <div class="wrap">
+    <p class="results-eyebrow au">They Were Exactly Where You Are Now</p>
+    <h2 class="results-h2 au d1">400 Success Stories!<br /><span class="green">Are You Next?</span></h2>
+    <p class="results-sub au d2">Real students who made the decision to invest in themselves and showed up until everything changed.</p>
+    <div class="photos-row ai d3">
+      <div class="photo"><img src="assets/images/student2.jpeg" alt="Student" loading="lazy" /></div>
+      <div class="photo"><img src="assets/images/student3.jpeg" alt="Student" loading="lazy" /></div>
+      <div class="photo"><img src="assets/images/student4.jpeg" alt="Student" loading="lazy" /></div>
+      <div class="photo"><img src="assets/images/student1.jpeg" alt="Student" loading="lazy" /></div>
+      <div class="photo"><img src="assets/images/student5.jpeg" alt="Student" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IS THIS FOR YOU ───────────────────────────────────── -->
+<section id="for-you">
+  <div class="inner wrap">
+    <p class="label au">Is This Program Good For You?</p>
+    <p class="for-you-intro au d1">Other programs teach you rules you already know.<br />What you actually need is the ability to speak confidently &amp; fluently</p>
+    <div class="if-box au d2">
+      <p class="if-label">If ...</p>
+      <ul class="if-list">
+        <li>You translate every sentence in your head before you say it</li>
+        <li>You avoid opportunities that require English</li>
+        <li>You choose silence over speaking</li>
+        <li>You know the answer in a meeting but you stay quiet</li>
+        <li>You sound less experienced than you actually are</li>
+      </ul>
+    </div>
+    <p class="fix-stmt au d3">Cupod was built to fix this through real, live practice.</p>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────────── -->
+<section id="how-it-works">
+  <p class="label au">HOW IT WORKS</p>
+  <h2 class="au d1">Your Transformation Roadmap</h2>
+  <p class="how-sub au d2">From where you are now to where you want to be. This is the path hundreds of students have already walked.</p>
+  <div class="roadmap au d2">
+    <div class="step">
+      <div class="step-circle">1</div>
+      <p class="step-name">Where You Are</p>
+      <p class="step-desc">You understand English but struggle to express yourself clearly and confidently when it counts.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">2</div>
+      <p class="step-name">You Join Cupod</p>
+      <p class="step-desc">Live Zoom sessions 2–3x per week where you practice speaking in real scenarios with real people.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <p class="step-name">Practice Consistently</p>
+      <p class="step-desc">You begin thinking in English instead of translating, and responding naturally instead of overthinking.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle active">4</div>
+      <p class="step-name">Fluency</p>
+      <p class="step-desc">You speak up in meetings, land interviews, close deals, and express yourself without holding back.</p>
+    </div>
+  </div>
+
+  <div class="inside-box au d3">
+    <p class="inside-title">What's Inside the Program</p>
+    <div class="inside-grid">
+      <div class="inside-item">
+        <div class="inside-item-head">Live Zoom Sessions</div>
+        <p>2 sessions per week with real-time practice alongside other students</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-head">Creative Thinking System</div>
+        <p>A proprietary method that trains your brain to think in English instead of translating</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-head">Native Speaker Sessions</div>
+        <p>Monthly conversations with native English speakers who communicate the way you want to</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-item-head">Community Access</div>
+        <p>A WhatsApp community of driven people who practice daily and grow together</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUR STORY ─────────────────────────────────────────── -->
+<section id="story">
+  <div class="inner wrap">
+    <p class="label au">OUR STORY</p>
+    <h2 class="au d1">Built to Solve a Problem</h2>
+    <div class="story-grid">
+      <div class="story-shots au d2">
+        <img src="assets/images/zoom1.png" alt="Cupod live Zoom session" loading="lazy" />
+        <img src="assets/images/zoom2.png" alt="Cupod live Zoom session" loading="lazy" />
+      </div>
+      <div class="story-body au d3">
+        <p>Cupod was created because we kept seeing the same thing happen. Capable, intelligent people being held back because they could not fully express what they knew in English.</p>
+        <p>They had ideas, opinions, and real potential, but when it came time to speak, something did not come out the way they wanted.</p>
+        <p>Opportunities were missed and confidence dropped. Too often, they chose silence over speaking.</p>
+        <p>Most learning focuses on rules, memorization, and theory when what people actually need is the ability to respond, express, and connect clearly in the moment. You do not get time to think about grammar in a meeting or a job interview.</p>
+        <p>That is why Cupod exists. We built a program centered on real communication and real scenarios, and somewhere along the way, something shifts. Our students stop overthinking, stop translating, and start speaking.</p>
+        <p>We told our story. Now it is time to tell yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ────────────────────────────────────────────── -->
+<section id="pricing">
+  <div class="wrap">
+    <p class="label au">GET STARTED</p>
+    <h2 class="au d1">Pick how you want to start.</h2>
+    <p class="pricing-sub au d2">From where you are now to where you want to be. This is the path hundreds of students have already walked.</p>
+    <div class="pricing-cards">
+      <div class="pcard au d2">
+        <p class="plan-name">3 Months Path</p>
+        <p class="plan-days">90 Days.</p>
+        <div><span class="plan-price">350$</span><span class="plan-orig">450$</span></div>
+        <p class="plan-once">one time payment</p>
+        <hr class="pdivider" />
+        <ul class="pfeats">
+          <li>Full multi-month track</li>
+          <li>Live group sessions with Mo</li>
+          <li>Personalized speaking practice and feedback</li>
+          <li>Cohort accountability and follow-up</li>
+        </ul>
+        <button class="btn btn-dark">Enroll Now</button>
+      </div>
+      <div class="pcard au d3">
+        <p class="plan-name">6 Months Path</p>
+        <p class="plan-days">180 Days.</p>
+        <div><span class="plan-price">600$</span><span class="plan-orig">900$</span></div>
+        <p class="plan-once">one time payment</p>
+        <hr class="pdivider" />
+        <ul class="pfeats">
+          <li>Full multi-month track</li>
+          <li>Live group sessions with Mo</li>
+          <li>Personalized speaking practice and feedback</li>
+          <li>Cohort accountability and follow-up</li>
+        </ul>
+        <button class="btn btn-green">Enroll Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <p>&copy; 2025 Cupod Academy. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll-triggered animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.au, .ai').forEach(el => obs.observe(el));
+
+  // Hamburger
+  const ham = document.getElementById('ham');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    ham.classList.remove('open');
+    navLinks.classList.remove('open');
+  }));
+</script>
+</body>
+</html>

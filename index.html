@@ -35,7 +35,7 @@
 
     /* ── LAYOUT HELPERS ──────────────────────────────────── */
     .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
-    section { padding: 80px 32px; }
+    section { padding: 56px 32px; }
 
     /* ── LABEL ───────────────────────────────────────────── */
     .label {
@@ -102,7 +102,7 @@
 
     /* ── HERO ────────────────────────────────────────────── */
     #hero {
-      padding: 80px 32px 72px;
+      padding: 52px 32px 44px;
       text-align: center;
     }
     .hero-badge {
@@ -111,7 +111,7 @@
       color: #fff;
       font-size:12.5px; font-weight:600; letter-spacing:.4px;
       padding: 6px 20px; border-radius:100px;
-      margin-bottom:28px;
+      margin-bottom:18px;
       animation: heroIn .5s ease forwards;
     }
     .hero-h1 {
@@ -127,7 +127,7 @@
     .hero-h1 .green { color: var(--green); }
     .hero-sub {
       font-size:15px; color:var(--gray); line-height:1.75;
-      max-width:500px; margin:0 auto 52px;
+      max-width:500px; margin:0 auto 36px;
       animation: heroIn .6s .18s ease both;
     }
     .hero-stats {
@@ -165,17 +165,17 @@
     }
     .about-sub {
       font-size:14px; color:var(--gray); line-height:1.75;
-      max-width:480px; margin:0 auto 44px;
+      max-width:480px; margin:0 auto 28px;
     }
     .features-box {
       max-width:660px; margin:0 auto;
       border:1.5px solid var(--border); border-radius:16px;
-      padding:36px 44px;
+      padding:24px 36px;
       text-align:left;
     }
     .feat {
       display:flex; align-items:flex-start; gap:14px;
-      padding:13px 0;
+      padding:10px 0;
       border-bottom:1px solid #f2f2f2;
     }
     .feat:last-child { border-bottom:none; padding-bottom:0; }
@@ -195,7 +195,7 @@
     }
     .results-sub {
       font-size:13px; color:var(--gray); line-height:1.7;
-      max-width:400px; margin:14px auto 44px;
+      max-width:400px; margin:10px auto 28px;
     }
     .photos-row {
       display:flex; gap:10px; justify-content:center; align-items:flex-end;
@@ -225,18 +225,18 @@
     }
     .for-you-intro {
       font-size:16px; font-weight:700; color:var(--black);
-      line-height:1.55; max-width:620px; margin-bottom:40px;
+      line-height:1.55; max-width:620px; margin-bottom:24px;
     }
     .if-box {
       border:1.5px solid var(--border); border-radius:16px;
-      padding:36px 44px; max-width:660px;
-      margin-bottom:28px;
+      padding:24px 32px; max-width:660px;
+      margin-bottom:20px;
     }
     .if-label {
       font-size:26px; font-weight:800; font-style:italic;
       color:var(--green-mid); margin-bottom:20px;
     }
-    .if-list { list-style:none; display:flex; flex-direction:column; gap:15px; }
+    .if-list { list-style:none; display:flex; flex-direction:column; gap:11px; }
     .if-list li { font-size:15.5px; font-weight:700; color:var(--green); line-height:1.4; }
     .fix-stmt {
       font-size:16px; font-weight:700; color:var(--black);
@@ -251,11 +251,11 @@
     }
     .how-sub {
       font-size:14px; color:var(--gray); line-height:1.75;
-      max-width:480px; margin:0 auto 56px;
+      max-width:480px; margin:0 auto 36px;
     }
     .roadmap {
       display:flex; justify-content:center; align-items:flex-start;
-      max-width:860px; margin:0 auto 56px;
+      max-width:860px; margin:0 auto 36px;
       position:relative;
     }
     .roadmap::before {
@@ -280,14 +280,14 @@
     /* INSIDE BOX */
     .inside-box {
       background:var(--green-bg); border-radius:20px;
-      padding:44px 52px;
+      padding:28px 40px;
       max-width:860px; margin:0 auto;
       text-align:left;
     }
-    .inside-title { font-size:18px; font-weight:700; margin-bottom:28px; }
+    .inside-title { font-size:18px; font-weight:700; margin-bottom:20px; }
     .inside-grid {
       display:grid; grid-template-columns:1fr 1fr;
-      gap:24px 48px;
+      gap:16px 36px;
     }
     .inside-item-head {
       display:flex; align-items:center; gap:8px;
@@ -303,10 +303,10 @@
     #story h2 {
       font-size:clamp(28px,4.2vw,46px); font-weight:800;
       line-height:1.12; text-wrap:balance;
-      margin-bottom:40px;
+      margin-bottom:24px;
     }
     .story-grid {
-      display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;
+      display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;
     }
     .story-shots { display:flex; flex-direction:column; gap:14px; }
     .story-shots img { width:100%; border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,.12); }
@@ -321,7 +321,7 @@
     }
     .pricing-sub {
       font-size:14px; color:var(--gray); line-height:1.75;
-      max-width:480px; margin:0 auto 52px;
+      max-width:480px; margin:0 auto 32px;
     }
     .pricing-cards {
       display:grid; grid-template-columns:1fr 1fr;
@@ -329,7 +329,7 @@
     }
     .pcard {
       border:1.5px solid var(--border); border-radius:18px;
-      padding:32px 28px; text-align:left; background:#fff;
+      padding:24px 22px; text-align:left; background:#fff;
       transition: border-color .25s, box-shadow .25s, transform .25s;
     }
     .pcard:hover {
@@ -361,33 +361,52 @@
     footer p { font-size:12.5px; color:#aaa; }
 
     /* ── RESPONSIVE ──────────────────────────────────────── */
+
+    /* Tablet – story/inside stack, pricing stays 2-col */
     @media (max-width:900px) {
-      .story-grid   { grid-template-columns:1fr; }
-      .pricing-cards { grid-template-columns:1fr; max-width:420px; }
-      .inside-grid  { grid-template-columns:1fr; }
-      .roadmap      { flex-wrap:wrap; gap:28px; }
+      .story-grid   { grid-template-columns:1fr; gap:24px; }
+      .inside-grid  { grid-template-columns:1fr; gap:14px; }
+      .roadmap      { flex-wrap:wrap; gap:20px; }
       .roadmap::before { display:none; }
-      .features-box, .if-box, .inside-box { padding:28px 24px; }
+      .features-box, .if-box, .inside-box { padding:20px 24px; }
+      .story-shots  { flex-direction:row; gap:12px; }
+      .story-shots img { flex:1; min-width:0; }
     }
+
+    /* Narrow tablet – stack pricing cards */
+    @media (max-width:620px) {
+      .pricing-cards { grid-template-columns:1fr; max-width:400px; margin-left:auto; margin-right:auto; }
+    }
+
+    /* Mobile – reduce section padding, activate hamburger */
     @media (max-width:680px) {
-      section { padding:60px 20px; }
-      .wrap   { padding:0 20px; }
+      section { padding:40px 16px; }
+      .wrap   { padding:0 16px; }
       .hero-stats { flex-direction:column; align-items:stretch; }
-      .stat-card  { max-width:100%; }
-      .photo      { width:140px; }
-      .photo img  { height:200px; }
+      .stat-card  { max-width:100%; min-width:0; }
+      .photo      { width:130px; }
+      .photo img  { height:186px; }
       .ham { display:flex; }
       .nav-links {
         display:none; position:absolute; top:62px; left:0; right:0;
         background:#fff; border-bottom:1px solid #eee;
-        flex-direction:column; padding:20px 24px; gap:20px; z-index:99;
+        flex-direction:column; padding:16px 20px; gap:16px; z-index:99;
       }
       .nav-links.open { display:flex; }
       nav { position:relative; }
+      .inside-box { padding:18px 18px; }
+      .features-box, .if-box { padding:18px 18px; }
+      .plan-days { margin-bottom:14px; }
     }
-    @media (max-width:480px) {
-      .photo { width:120px; }
-      .photo img { height:170px; }
+
+    /* Small mobile */
+    @media (max-width:430px) {
+      section { padding:32px 14px; }
+      .wrap   { padding:0 14px; }
+      .photo  { width:110px; }
+      .photo img { height:158px; }
+      .hero-h1 { font-size: clamp(28px, 8vw, 38px); }
+      .step   { min-width:120px; }
     }
   </style>
 </head>

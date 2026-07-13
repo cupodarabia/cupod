@@ -355,6 +355,36 @@
     .btn-dark  { background:var(--black); color:#fff; }
     .btn-green { background:var(--green);  color:#fff; }
 
+    /* ── REGISTER BUTTON (hero) ─────────────────────────── */
+    .btn-register-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 28px;
+      border-radius: 10px;
+      margin-top: 28px;
+      transition: opacity .2s, transform .15s;
+      animation: heroIn .6s .42s ease both;
+    }
+    .btn-register-hero:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* ── NAV REGISTER LINK ──────────────────────────────── */
+    .nav-register {
+      display: inline-block;
+      background: var(--green);
+      color: #fff !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      padding: 8px 18px;
+      border-radius: 8px;
+      transition: opacity .2s !important;
+    }
+    .nav-register:hover { opacity: .88; color: #fff !important; }
+
     /* ── FOOTER ──────────────────────────────────────────── */
     footer { background:#fafafa; border-top:1px solid #eee; padding:36px 32px; text-align:center; }
     footer p { font-size:12.5px; color:#aaa; }
@@ -426,6 +456,7 @@
       <li><a href="#how-it-works">How it works</a></li>
       <li><a href="#results">Results</a></li>
       <li><a href="#pricing">Pricing</a></li>
+      <li><a href="register.html" class="nav-register">Register</a></li>
     </ul>
   </div>
 </nav>
@@ -440,6 +471,14 @@
   <p class="hero-sub">
     Cupod is a live online program. You meet on Zoom two times a week with other students, practicing English in real conversations. Built for professionals, graduates, and career builders.
   </p>
+  <a href="register.html" class="btn-register-hero">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C6.48 2 2 6.32 2 11.6c0 2.02.66 3.9 1.8 5.44L2.6 21l4.14-1.32c1.5.86 3.24 1.34 5.06 1.34h.02c5.52 0 10-4.32 10-9.6C21.82 6.32 17.48 2 12 2z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+      <path d="M8.5 9C8.5 9 8.2 12.5 11.5 14.8C14.8 17.1 16.5 15.5 16.5 15.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    Register Now
+  </a>
+  <div style="margin-top: 36px;"></div>
   <div class="hero-stats">
     <div class="stat-card">
       <div class="stat-num">400+</div>

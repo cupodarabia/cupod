@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Cupod Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f7f8fa;
+      color: #000;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; }
+
+    :root {
+      --green:      #26cc7a;
+      --green-dark: #1fb368;
+      --green-bg:   #e8faf2;
+      --black:      #000;
+      --gray:       #545454;
+      --border:     #dedede;
+    }
+
+    /* ── TOP HEADER ── */
+    .page-header {
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 0 24px;
+    }
+    .page-header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--black);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .header-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--green); }
+    .back-link svg { flex-shrink: 0; }
+
+    /* ── MAIN CONTENT ── */
+    .page-body {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px 60px;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 32px rgba(0,0,0,.06);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .card-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .card-sub {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--gray);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* ── FORM FIELDS ── */
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .field-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--black);
+      outline: none;
+      transition: border-color .2s;
+      background: #fff;
+    }
+    .text-input::placeholder { color: #b0b0b0; }
+    .text-input:focus { border-color: var(--green); }
+    .text-input.error { border-color: #e05454; }
+
+    textarea.text-input {
+      resize: none;
+      font-size: 13.5px;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    /* ── PILL GRID ── */
+    .pills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pills-row {
+      display: flex;
+      gap: 10px;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray);
+      cursor: pointer;
+      transition: border-color .18s, background .18s, color .18s;
+      user-select: none;
+      line-height: 1.35;
+    }
+    .pill:hover {
+      border-color: var(--green);
+      color: var(--black);
+    }
+    .pill.selected {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: var(--black);
+      font-weight: 600;
+    }
+    .pill-dot {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: #fff;
+      transition: background .18s, border-color .18s;
+    }
+    .pill.selected .pill-dot {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .pills-row .pill {
+      flex: 1;
+    }
+
+    /* ── ERROR MESSAGES ── */
+    .error-msg {
+      font-size: 12px;
+      font-weight: 500;
+      color: #e05454;
+      margin-top: 6px;
+      display: none;
+    }
+    .error-msg.visible { display: block; }
+
+    /* ── SUBMIT BUTTON ── */
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 4px;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-whatsapp:hover {
+      opacity: .9;
+      transform: translateY(-1px);
+    }
+    .btn-whatsapp:active {
+      transform: translateY(0);
+    }
+
+    /* ── TRUST TEXT ── */
+    .trust-text {
+      font-size: 11.5px;
+      color: #a0a0a0;
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    /* ── OTHER FIELD (hidden by default) ── */
+    #otherField {
+      display: none;
+    }
+    #otherField.visible {
+      display: block;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 520px) {
+      .page-body { padding: 24px 12px 48px; }
+      .form-card { padding: 28px 18px; border-radius: 16px; }
+      .card-title { font-size: 22px; }
+      .pills-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 390px) {
+      .form-card { padding: 24px 14px; }
+      .pills-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── PAGE HEADER ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <a href="index.html" class="header-brand">
+      <img src="assets/images/logo.jpeg" alt="Cupod Academy logo" />
+      Cupod Academy
+    </a>
+    <a href="index.html" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Back to Home
+    </a>
+  </div>
+</header>
+
+<!-- ── FORM ── -->
+<main class="page-body">
+  <div class="form-card">
+
+    <div class="card-header">
+      <div class="card-label">Register</div>
+      <h1 class="card-title">Start Your English<br />Speaking Journey</h1>
+      <p class="card-sub">Tell us what you want to improve, and we'll contact you on WhatsApp with the right program details.</p>
+    </div>
+
+    <form class="form-fields" id="regForm" novalidate>
+
+      <!-- Name -->
+      <div class="field-group">
+        <input
+          type="text"
+          id="nameInput"
+          class="text-input"
+          placeholder="Your name"
+          autocomplete="given-name"
+        />
+        <span class="error-msg" id="nameError">Please enter your name.</span>
+      </div>
+
+      <!-- Reason -->
+      <div class="field-group">
+        <div class="field-label">Why are you registering?</div>
+        <div class="pills-grid" id="reasonPills">
+          <div class="pill" data-value="To become fluent" onclick="selectReason(this)">
+            <span class="pill-dot">&#10003;</span>
+            To become fluent
+          </div>
+          <div class="pill" data-value="To become more confident" onclick="selectReason(this)">
+            <span class="pill-dot">&#10003;</span>
+            To become more confident
+          </div>
+          <div class="pill" data-value="To have a better accent" onclick="selectReason(this)">
+            <span class="pill-dot">&#10003;</span>
+            To have a better accent
+          </div>
+          <div class="pill" data-value="Other" onclick="selectReason(this)">
+            <span class="pill-dot">&#10003;</span>
+            Other
+          </div>
+        </div>
+        <div id="otherField">
+          <textarea
+            id="otherInput"
+            class="text-input"
+            placeholder="Tell us why"
+            rows="2"
+          ></textarea>
+          <span class="error-msg" id="otherError">Please tell us why.</span>
+        </div>
+        <span class="error-msg" id="reasonError">Please select a reason.</span>
+      </div>
+
+      <!-- Timing -->
+      <div class="field-group">
+        <div class="field-label">When do you want to register?</div>
+        <div class="pills-row" id="timingPills">
+          <div class="pill" data-value="Next week" onclick="selectTiming(this)">
+            Next week
+          </div>
+          <div class="pill" data-value="Next month" onclick="selectTiming(this)">
+            Next month
+          </div>
+        </div>
+        <span class="error-msg" id="timingError">Please select a registration time.</span>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-whatsapp">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.32 2 11.6c0 2.02.66 3.9 1.8 5.44L2.6 21l4.14-1.32c1.5.86 3.24 1.34 5.06 1.34h.02c5.52 0 10-4.32 10-9.6C21.82 6.32 17.48 2 12 2z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+          <path d="M8.5 9C8.5 9 8.2 12.5 11.5 14.8C14.8 17.1 16.5 15.5 16.5 15.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Register on WhatsApp
+      </button>
+
+      <p class="trust-text">Your details will only be used to contact you about Cupod Academy.</p>
+
+    </form>
+  </div>
+</main>
+
+<script>
+  var selectedReason = null;
+  var selectedTiming = null;
+
+  function selectReason(el) {
+    document.querySelectorAll('#reasonPills .pill').forEach(function(p) {
+      p.classList.remove('selected');
+    });
+    el.classList.add('selected');
+    selectedReason = el.getAttribute('data-value');
+
+    var otherField = document.getElementById('otherField');
+    if (selectedReason === 'Other') {
+      otherField.classList.add('visible');
+    } else {
+      otherField.classList.remove('visible');
+      document.getElementById('otherInput').value = '';
+      hideError('otherError');
+    }
+    hideError('reasonError');
+  }
+
+  function selectTiming(el) {
+    document.querySelectorAll('#timingPills .pill').forEach(function(p) {
+      p.classList.remove('selected');
+    });
+    el.classList.add('selected');
+    selectedTiming = el.getAttribute('data-value');
+    hideError('timingError');
+  }
+
+  function showError(id) {
+    document.getElementById(id).classList.add('visible');
+  }
+
+  function hideError(id) {
+    document.getElementById(id).classList.remove('visible');
+  }
+
+  function setInputError(el, hasError) {
+    if (hasError) {
+      el.classList.add('error');
+    } else {
+      el.classList.remove('error');
+    }
+  }
+
+  document.getElementById('nameInput').addEventListener('input', function() {
+    if (this.value.trim()) {
+      setInputError(this, false);
+      hideError('nameError');
+    }
+  });
+
+  document.getElementById('otherInput').addEventListener('input', function() {
+    if (this.value.trim()) {
+      setInputError(this, false);
+      hideError('otherError');
+    }
+  });
+
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var name = document.getElementById('nameInput').value.trim();
+    var otherText = document.getElementById('otherInput').value.trim();
+    var valid = true;
+
+    if (!name) {
+      setInputError(document.getElementById('nameInput'), true);
+      showError('nameError');
+      valid = false;
+    } else {
+      setInputError(document.getElementById('nameInput'), false);
+      hideError('nameError');
+    }
+
+    if (!selectedReason) {
+      showError('reasonError');
+      valid = false;
+    } else {
+      hideError('reasonError');
+    }
+
+    if (selectedReason === 'Other') {
+      if (!otherText) {
+        setInputError(document.getElementById('otherInput'), true);
+        showError('otherError');
+        valid = false;
+      } else {
+        setInputError(document.getElementById('otherInput'), false);
+        hideError('otherError');
+      }
+    }
+
+    if (!selectedTiming) {
+      showError('timingError');
+      valid = false;
+    } else {
+      hideError('timingError');
+    }
+
+    if (!valid) return;
+
+    var reason = selectedReason === 'Other' ? otherText : selectedReason;
+
+    var message =
+      'Hello, I\u2019m interested in registering for Cupod Academy.\n\n' +
+      'Name: ' + name + '\n' +
+      'Reason for registering: ' + reason + '\n' +
+      'Preferred registration time: ' + selectedTiming + '\n\n' +
+      'Can you send me more details?';
+
+    var url = 'https://wa.me/96171193842?text=' + encodeURIComponent(message);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>
+
+</body>
+</html>
